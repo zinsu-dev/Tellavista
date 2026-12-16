@@ -1,6 +1,6 @@
 # Nelavista — default reviewers per area.
 # Replace @hiipraise on a path with another developer or team handle when needed.
-# Example: /apps/api/ @another-dev
+# Example: /backend/ @another-dev
 
 # Fallback owner for anything unlisted
 *                                   @hiipraise
@@ -18,7 +18,7 @@
 /pytest.ini                         @hiipraise
 
 # V2 apps
-/apps/api/                          @hiipraise
+/backend/                          @hiipraise
 /apps/web/                          @hiipraise
 /apps/admin/                        @hiipraise
 /apps/mobile/                       @hiipraise

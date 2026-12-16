@@ -73,8 +73,8 @@ everything in the dashboard.
 | Service              | Render type                | Branch   | Build command                                                                                 | Start command                                                                                                    |
 | -------------------- | -------------------------- | -------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `nelavista-redis`  | Key Value                  | —       | —                                                                                            | —                                                                                                               |
-| `nelavista-api`    | Web Service (Python)       | `main` | `pip install uv && uv sync --frozen --no-dev --all-packages`                                | `uv run --no-sync --package nelavista-api uvicorn app.main:app --host 0.0.0.0 --port $PORT --app-dir apps/api` |
-| `nelavista-worker` | Background Worker (Python) | `main` | same as API                                                                                   | `cd apps/api && uv run --no-sync --package nelavista-api python -m app.worker`                                 |
+| `nelavista-api`    | Web Service (Python)       | `main` | `pip install uv && uv sync --frozen --no-dev --all-packages`                                | `uv run --no-sync --package nelavista-api uvicorn app.main:app --host 0.0.0.0 --port $PORT --app-dir backend` |
+| `nelavista-worker` | Background Worker (Python) | `main` | same as API                                                                                   | `cd backend && uv run --no-sync --package nelavista-api python -m app.worker`                                 |
 | `nelavista-web`    | Static Site                | `main` | `corepack enable && pnpm install --frozen-lockfile && pnpm --filter @nelavista/web build`   | — (publish `apps/web/dist`)                                                                                   |
 | `nelavista-admin`  | Static Site                | `main` | `corepack enable && pnpm install --frozen-lockfile && pnpm --filter @nelavista/admin build` | — (publish `apps/admin/dist`)                                                                                 |
 
@@ -89,14 +89,14 @@ To keep migrations explicit instead, set `AUTO_MIGRATE=0` on both services and r
 them from your terminal (section 3) before triggering the deploy.
 
 If migrations are skipped or fail, the API refuses to boot when the database is
-behind the code (`apps/api/app/db/schema_guard.py`) — the deploy fails and Render
+behind the code (`backend/app/db/schema_guard.py`) — the deploy fails and Render
 keeps the previous version, instead of shipping 500s like `column courses.semester
 does not exist`. See `docs/runbooks/deploy-to-prod.md`.
 
 Generate the API secret once, in your terminal:
 
 ```powershell
-apps\api\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(48))"
+backend\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(48))"
 ```
 
 **API and worker environment** (copy the same values into both):
@@ -199,8 +199,8 @@ $env:DATABASE_URL = "<V2 database external URL>"
 $env:SECRET_KEY = "<any non-empty value for the CLI>"
 $env:PRODGUARD_ALLOW = "1"
 
-apps\api\.venv\Scripts\python.exe -m alembic -c apps/api/alembic.ini upgrade head
-apps\api\.venv\Scripts\python.exe -m alembic -c apps/api/alembic.ini heads
+backend\.venv\Scripts\python.exe -m alembic -c backend/alembic.ini upgrade head
+backend\.venv\Scripts\python.exe -m alembic -c backend/alembic.ini heads
 ```
 
 `heads` must print exactly one head: `20261123_1200 (head)`. If it prints more than
@@ -219,10 +219,10 @@ Do **not** run `tools.seed_local` against this database. It creates fake student
 
 ```powershell
 # Same shell as step 3, still pointed at the PROD external URL.
-apps\api\.venv\Scripts\python.exe -m tools.create_staff `
+backend\.venv\Scripts\python.exe -m tools.create_staff `
   --email info.praisechinedu@gmail.com --role super_admin
 
-apps\api\.venv\Scripts\python.exe -m tools.create_staff `
+backend\.venv\Scripts\python.exe -m tools.create_staff `
   --email tellaafeezadewale@gmail.com --role ops_admin
 ```
 
@@ -255,7 +255,7 @@ found", try `aws-1`. If you assemble the URI by hand, append `?sslmode=require`.
 $env:V1_DATABASE_URL = "<session-mode pooler URI>"
 $env:PRODGUARD_ALLOW = "1"
 
-apps\api\.venv\Scripts\python.exe -m tools.export_v1 --out v1-export.json
+backend\.venv\Scripts\python.exe -m tools.export_v1 --out v1-export.json
 ```
 
 The exporter only reads V1. It prints counts for users, taxonomy, materials,
@@ -296,7 +296,7 @@ Use the real university/faculty/department that will receive the first students.
 
 ```powershell
 # Still pointed at the PROD external URL.
-apps\api\.venv\Scripts\python.exe -m tools.seed_curriculum `
+backend\.venv\Scripts\python.exe -m tools.seed_curriculum `
   --university "<university name>" `
   --faculty "<faculty name>" `
   --department "<department name>"

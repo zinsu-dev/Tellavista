@@ -2,7 +2,7 @@
 <!-- One or two sentences. Link the issue/PRD section. -->
 
 ## Area
-- [ ] `apps/api`  - [ ] `apps/web`  - [ ] `apps/admin`  - [ ] `apps/mobile`  - [ ] `packages/*`
+- [ ] `backend`  - [ ] `apps/web`  - [ ] `apps/admin`  - [ ] `apps/mobile`  - [ ] `packages/*`
 - [ ] **V1 (`app/` etc.)** ← if ticked, the V1 checklist below is mandatory
 - [ ] docs / CI / tooling
 

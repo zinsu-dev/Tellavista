@@ -29,7 +29,7 @@ if (-not (Test-Path (Join-Path (Split-Path -Parent $PSScriptRoot) "node_modules"
 }
 
 $root = Split-Path -Parent $PSScriptRoot
-$apiDir = Join-Path $root "apps\api"
+$apiDir = Join-Path $root "backend"
 $localDir = Join-Path $apiDir ".local"
 $dbPath = Join-Path $localDir "v2-local.db"
 $dbUrl = "sqlite:///" + ($dbPath -replace '\\', '/')
@@ -57,7 +57,7 @@ if ($ResetDb) {
     }
 }
 
-# Everything is set here, so apps/api/.env.local is optional. Skipping the env
+# Everything is set here, so backend/.env.local is optional. Skipping the env
 # files also guarantees V2 never reads the V1 root .env.
 $env:APP_ENV = "local"
 $env:NELAVISTA_SKIP_ENV_FILE = "1"
@@ -88,10 +88,10 @@ if (-not $NoSeed) {
 }
 
 if ($useUv) {
-    $apiCommand = "uv run --package nelavista-api uvicorn app.main:app --reload --port 8000 --app-dir apps/api"
+    $apiCommand = "uv run --package nelavista-api uvicorn app.main:app --reload --port 8000 --app-dir backend"
     $workerCommand = "uv run --package nelavista-api python -m app.worker"
 } else {
-    $apiCommand = "& '$python' -m uvicorn app.main:app --reload --port 8000 --app-dir apps/api"
+    $apiCommand = "& '$python' -m uvicorn app.main:app --reload --port 8000 --app-dir backend"
     $workerCommand = "& '$python' -m app.worker"
 }
 

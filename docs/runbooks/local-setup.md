@@ -40,13 +40,13 @@ Every integration has a safe local fallback or is cleanly disabled:
 - **AI** → either a personal low-limit `OPENROUTER_API_KEY`, or leave it unset (AI features report "unconfigured").
 - **PostHog** → unset = complete no-op.
 
-`.env.local` is gitignored. For V2, copy `apps/api/.env.example` to
-`apps/api/.env.local`; the API loads that file last, so it wins over V1's root
+`.env.local` is gitignored. For V2, copy `backend/.env.example` to
+`backend/.env.local`; the API loads that file last, so it wins over V1's root
 `.env`. The web and admin apps have safe defaults and need no local env file.
 
 ## Python interpreter (H2)
 
-`apps/api/.venv` is **kept** as the documented local interpreter and stays
+`backend/.venv` is **kept** as the documented local interpreter and stays
 gitignored. It is a developer cache, not source: `uv sync` is still the way to
 create or refresh it, and CI creates its own environment with `uv run` rather than
 reusing a committed one.
@@ -54,8 +54,8 @@ reusing a committed one.
 Use it explicitly when you want to run a command without `uv`:
 
 ```bash
-apps/api/.venv/Scripts/python -m pytest        # Windows
-apps/api/.venv/bin/python -m pytest            # macOS / Linux
+backend/.venv/Scripts/python -m pytest        # Windows
+backend/.venv/bin/python -m pytest            # macOS / Linux
 ```
 
 Do not commit it, do not copy it between machines, and delete it freely if it

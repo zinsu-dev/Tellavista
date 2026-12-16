@@ -19,14 +19,14 @@ Push to **`main`** or a version tag → `.github/workflows/deploy-prod.yml` → 
 1. **Approve** the `production` environment gate.
 2. **Migrations (explicit, ordered):** `APP_ENV=prod` + the prod `DATABASE_URL`, `SKIP_DB_INIT=1`:
    ```
-   alembic -c apps/api/alembic.ini upgrade head
+   alembic -c backend/alembic.ini upgrade head
    ```
    Expand-only first; contract in a later release (ADR/`04-v1-to-v2-migration.md`).
    The API and worker also apply pending revisions at boot (`AUTO_MIGRATE`, default
    on) — the free equivalent of Render's paid pre-deploy command, serialised by a
    Postgres advisory lock. Set `AUTO_MIGRATE=0` to keep migrations explicit-only.
    Either way the API refuses to start when the database is still behind the code
-   (`apps/api/app/db/schema_guard.py`), so a skipped migration fails the deploy and
+   (`backend/app/db/schema_guard.py`), so a skipped migration fails the deploy and
    Render keeps the previous version instead of serving 500s on every query that
    touches a new column.
 3. **Deploy API**, then **web/admin** (hooks).

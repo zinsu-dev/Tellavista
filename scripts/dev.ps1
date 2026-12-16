@@ -7,7 +7,7 @@ param([switch]$NoInfra)
 
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
-$apiDir = Join-Path $root "apps\api"
+$apiDir = Join-Path $root "backend"
 $python = Join-Path $apiDir ".venv\Scripts\python.exe"
 
 if (-not $NoInfra) {
@@ -20,10 +20,10 @@ if (-not $NoInfra) {
 }
 
 if (Test-Path $python) {
-    $apiCommand = "& '$python' -m uvicorn app.main:app --reload --port 8000 --app-dir apps/api"
+    $apiCommand = "& '$python' -m uvicorn app.main:app --reload --port 8000 --app-dir backend"
     $workerCommand = "& '$python' -m app.worker"
 } elseif (Get-Command uv -ErrorAction SilentlyContinue) {
-    $apiCommand = "uv run --package nelavista-api uvicorn app.main:app --reload --port 8000 --app-dir apps/api"
+    $apiCommand = "uv run --package nelavista-api uvicorn app.main:app --reload --port 8000 --app-dir backend"
     $workerCommand = "uv run --package nelavista-api python -m app.worker"
 } else {
     throw "No Python environment. Run: uv sync --all-packages (install uv first: https://docs.astral.sh/uv/)"

@@ -34,7 +34,7 @@ session_data/
 *.sqlite3
 
 # Zero-config local V2 database (scripts/dev-local.ps1)
-apps/api/.local/
+backend/.local/
 
 # Database backups -- full production data (incl. student PII), never committed
 backups/

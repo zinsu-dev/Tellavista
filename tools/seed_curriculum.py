@@ -3,7 +3,7 @@
     $env:APP_ENV = "prod"
     $env:DATABASE_URL = "<PROD external Postgres URL>"
     $env:PRODGUARD_ALLOW = "1"
-    apps\\api\\.venv\\Scripts\\python.exe -m tools.seed_curriculum `
+    backend\\.venv\\Scripts\\python.exe -m tools.seed_curriculum `
       --university "Lagos State University" `
       --faculty "Science" `
       --department "Computer Science"
@@ -27,7 +27,7 @@ from sqlalchemy.orm import Session
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
-sys.path.insert(0, str(REPO_ROOT / "apps" / "api"))
+sys.path.insert(0, str(REPO_ROOT / "backend"))
 
 from tools.prodguard import guard  # noqa: E402
 

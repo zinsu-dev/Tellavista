@@ -250,7 +250,7 @@ review cycle.
 
 - [ ] Icon, splash and screenshots replaced with the real brand assets
 - [ ] Privacy, terms and support URLs live and monitored
-- [ ] Data-safety answers match the current models (review `apps/api/app/models`)
+- [ ] Data-safety answers match the current models (review `backend/app/models`)
 - [ ] Account deletion works on a real device, signed in with the review account
 - [ ] Push permission denial leaves the app fully usable
 - [ ] Force-update policy (`packages/config/versions.json`) has the new minimum

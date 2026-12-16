@@ -3,7 +3,7 @@ name: CI · V2 API
 on:
   pull_request:
     paths:
-      - 'apps/api/**'
+      - 'backend/**'
       - 'packages/config/**'
       - 'pyproject.toml'
       - 'tools/**'
@@ -11,7 +11,7 @@ on:
   push:
     branches: [main, develop]
     paths:
-      - 'apps/api/**'
+      - 'backend/**'
       - 'packages/config/**'
       - 'pyproject.toml'
       - 'tools/**'
@@ -59,7 +59,7 @@ jobs:
       - name: Install
         run: uv sync --all-packages
       - name: Migrations execute on Postgres
-        working-directory: apps/api
+        working-directory: backend
         env:
           POSTGRES_TEST_URL: postgresql://nelavista:nelavista@localhost:5432/nelavista_test
         run: uv run --extra dev python -m pytest -q tests/test_migrations.py
@@ -80,13 +80,13 @@ jobs:
       - name: Install
         run: uv sync --all-packages
       - name: Lint (ruff)
-        working-directory: apps/api
+        working-directory: backend
         run: uv run --extra dev ruff check .
       - name: Tests
-        working-directory: apps/api
+        working-directory: backend
         run: uv run --extra dev python -m pytest -q
       - name: Single Alembic head (must be exactly one)
-        working-directory: apps/api
+        working-directory: backend
         run: |
           uv run alembic -c alembic.ini heads | tee /tmp/heads
           count=$(grep -c . /tmp/heads || true)

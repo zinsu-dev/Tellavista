@@ -7,7 +7,7 @@ A platform for African (Nigerian first) university students, taking a student fr
 | | Where | What it is |
 |---|---|---|
 | **V1** — live | repo root (`app/`, `migrations/`, `scripts/`, `tests/`) | The current production app at `nelavista.com`. **Frozen for new features; security/critical fixes only after V2 launches.** |
-| **V2** — in progress | `apps/api`, `apps/web`, `apps/admin`, `apps/mobile`, `packages/*` | The next version: one journey — Enrol → Learn → Build → Verify → Match → Work → Quality check → Earn. |
+| **V2** — in progress | `backend`, `apps/web`, `apps/admin`, `apps/mobile`, `packages/*` | The next version: one journey — Enrol → Learn → Build → Verify → Match → Work → Quality check → Earn. |
 
 `nelavista.com` always serves the **latest** version. Older versions live on their own subdomains (`v1.nelavista.com`). See `docs/architecture/03-versioning-and-domains.md`.
 
@@ -76,8 +76,8 @@ V1 keeps its own `requirements.txt`, `Procfile` and Render config. **Do not upgr
 ```
 app/ migrations/ scripts/ tests/   V1 (live) — moves to apps/v1/ at V2 launch
 data/ seed_data/                   V1 seed inputs
+backend/   FastAPI modular monolith (only writer of the V2 DB)
 apps/
-  api/       FastAPI modular monolith (only writer of the V2 DB)
   web/       React + TS + Vite student PWA
   admin/     React + TS internal ops tools (role-gated)
   mobile/    Expo (React Native) — iOS + Android, EAS Build

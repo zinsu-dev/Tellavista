@@ -9,4 +9,4 @@ The **single source of version truth** for every client and the API.
 - **Add a version:** append to `versions.json`, set `current`. One edit — the web/admin switcher and the API's min-version policy both read this file.
 - **Force a mobile update:** raise `mobile.<platform>.min_supported`, redeploy the API. Clients at a lower version get `426 Upgrade Required` (ADR-0010).
 
-Consumed by `apps/web`, `apps/admin`, `apps/mobile` (bundled at build time) and `apps/api` (read at boot).
+Consumed by `apps/web`, `apps/admin`, `apps/mobile` (bundled at build time) and `backend` (read at boot).

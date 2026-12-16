@@ -1,7 +1,7 @@
-# uv workspace root. Python packages live under apps/* (V1 keeps its own
+# uv workspace root. The V2 Python package lives under backend/ (V1 keeps its own
 # requirements.txt at the repo root and is intentionally NOT a member here).
 [tool.uv.workspace]
-members = ["apps/api"]
+members = ["backend"]
 
 [tool.uv]
 package = false

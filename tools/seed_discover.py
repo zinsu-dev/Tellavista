@@ -3,9 +3,9 @@
     $env:APP_ENV = "prod"
     $env:DATABASE_URL = "<PROD external Postgres URL>"
     $env:PRODGUARD_ALLOW = "1"
-    apps\\api\\.venv\\Scripts\\python.exe -m tools.seed_discover [--overwrite]
+    backend\\.venv\\Scripts\\python.exe -m tools.seed_discover [--overwrite]
 
-Reads `apps/api/app/seed/student_opportunities.json`. Idempotent: upserts by slug,
+Reads `backend/app/seed/student_opportunities.json`. Idempotent: upserts by slug,
 and leaves alone any row ops has since edited in the console unless `--overwrite`
 is passed. Only entries with `verified_on`, a source URL and an application URL are
 verified, and only those that pass every publish check are published.
@@ -18,7 +18,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
-sys.path.insert(0, str(REPO_ROOT / "apps" / "api"))
+sys.path.insert(0, str(REPO_ROOT / "backend"))
 
 from tools.prodguard import guard  # noqa: E402
 

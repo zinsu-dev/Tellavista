@@ -22,10 +22,10 @@ from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-# Repo root and apps/api, so `tools` and `app` resolve when run as a module.
+# Repo root and backend, so `tools` and `app` resolve when run as a module.
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
-sys.path.insert(0, str(REPO_ROOT / "apps" / "api"))
+sys.path.insert(0, str(REPO_ROOT / "backend"))
 
 from tools.prodguard import guard  # noqa: E402
 

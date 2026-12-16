@@ -14,7 +14,7 @@ uv sync --all-packages
 powershell -ExecutionPolicy Bypass -File .\scripts\dev-local.ps1
 ```
 
-That uses **SQLite** at `apps/api/.local/v2-local.db` and prints verification
+That uses **SQLite** at `backend/.local/v2-local.db` and prints verification
 emails in the worker window. It does not need Docker, Postgres, Redis, Mailpit,
 or any environment file.
 
@@ -61,20 +61,20 @@ Postgres is on `5432`, Redis on `6379`; Mailpit's inbox is http://localhost:8025
 ## 2. Create the V2 local environment
 
 ```powershell
-Copy-Item apps\api\.env.example apps\api\.env.local
+Copy-Item backend\.env.example backend\.env.local
 ```
 
 The example already points at the Docker database (`nelavista`) and Mailpit. The
-API loads `apps\api\.env.local` last, so it wins over the V1 root `.env`.
+API loads `backend\.env.local` last, so it wins over the V1 root `.env`.
 
 ## 3. Install and migrate
 
 ```powershell
 pnpm install
-# If apps\api\.venv does not exist yet, install uv (https://docs.astral.sh/uv/)
+# If backend\.venv does not exist yet, install uv (https://docs.astral.sh/uv/)
 # and run: uv sync --all-packages
-apps\api\.venv\Scripts\python.exe -m alembic -c apps/api/alembic.ini upgrade head
-apps\api\.venv\Scripts\python.exe -m tools.seed_local
+backend\.venv\Scripts\python.exe -m alembic -c backend/alembic.ini upgrade head
+backend\.venv\Scripts\python.exe -m tools.seed_local
 ```
 
 `seed_local` creates the fake university, two sample courses, the curriculum, and
@@ -105,7 +105,7 @@ If Postgres/Redis/Mailpit are already running, use `.\scripts\dev.ps1 -NoInfra`.
 Sign up at http://localhost:5173/signup (any email; it lands in Mailpit). Then:
 
 ```powershell
-apps\api\.venv\Scripts\python.exe -m tools.create_staff `
+backend\.venv\Scripts\python.exe -m tools.create_staff `
   --email you@example.test --role super_admin
 ```
 
@@ -115,7 +115,7 @@ account with `--role ops_admin` if you want to test the two-approver payout rule
 ## Common fixes
 
 - **API says `Invalid configuration`** — read the message. Usually
-  `apps\api\.env.local` is missing or `DATABASE_URL` is wrong.
+  `backend\.env.local` is missing or `DATABASE_URL` is wrong.
 - **DB schema out of date** — rerun the `alembic upgrade head` command above.
 - **Start over** — `docker compose down -v` then repeat step 3. This destroys the
   local database only.

@@ -5,7 +5,7 @@ name: CI · API contract freshness
 on:
   pull_request:
     paths:
-      - 'apps/api/**'
+      - 'backend/**'
       - 'packages/api-client/**'
       - 'tools/gen_api_client.mjs'
       - '.github/workflows/ci-contracts.yml'
@@ -36,9 +36,9 @@ jobs:
           SECRET_KEY: ci-only-secret-key
         run: |
           uv sync --all-packages
-          cd apps/api
+          cd backend
           # `uv run` uses the .venv uv created — never the system interpreter.
-          uv run python -c "import json; from app.main import app; open('../../openapi.json','w').write(json.dumps(app.openapi()))"
+          uv run python -c "import json; from app.main import app; open('../openapi.json','w').write(json.dumps(app.openapi()))"
       - name: Regenerate + diff
         run: |
           node tools/gen_api_client.mjs --schema openapi.json

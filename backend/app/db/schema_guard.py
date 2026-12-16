@@ -193,5 +193,5 @@ def check_schema(engine: Engine, *, settings: Settings | None = None) -> None:
 
     raise SchemaOutOfDate(
         f"Database schema is at {', '.join(current)} but this build expects {head}. "
-        "Run `alembic -c apps/api/alembic.ini upgrade head` before deploying."
+        "Run `alembic -c backend/alembic.ini upgrade head` before deploying."
     )

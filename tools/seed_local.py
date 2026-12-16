@@ -13,7 +13,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))            # for `tools` import
-sys.path.insert(0, str(REPO_ROOT / "apps" / "api"))  # so `app` == apps/api/app
+sys.path.insert(0, str(REPO_ROOT / "backend"))  # so `app` == backend/app
 
 from tools.prodguard import guard  # noqa: E402
 
@@ -23,8 +23,8 @@ try:
     from app.seed.local import run
 except ModuleNotFoundError as exc:  # pragma: no cover - env not bootstrapped yet
     sys.stderr.write(
-        "Could not import apps/api. Install its dependencies first:\n"
-        "    uv sync --all-packages   (or: pip install -r apps/api/pyproject.toml)\n"
+        "Could not import backend. Install its dependencies first:\n"
+        "    uv sync --all-packages   (or: pip install -e backend)\n"
         f"Underlying error: {exc}\n"
     )
     raise SystemExit(2) from exc

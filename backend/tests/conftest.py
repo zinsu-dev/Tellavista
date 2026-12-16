@@ -1,4 +1,4 @@
-"""Test environment for apps/api.
+"""Test environment for backend.
 
 Sets safe defaults BEFORE importing the app, and tells settings not to read a
 developer's local .env file. CI sets these too; this keeps bare `pytest` working.
@@ -15,7 +15,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-# apps/api on the path so `import app` resolves to this package.
+# backend on the path so `import app` resolves to this package.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 os.environ.setdefault("NELAVISTA_SKIP_ENV_FILE", "1")

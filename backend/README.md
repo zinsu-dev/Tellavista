@@ -1,4 +1,18 @@
-# apps/api
+# backend
+
+This is the canonical Nelavista V2 FastAPI service, moved from the old API
+workspace directory. The root Flask app remains the V1 service and has its own
+configuration, migrations, and dependencies.
+
+**Developer transition:** Move your untracked API .env.local to backend/.env.local
+without committing it. Prefer `uv sync --locked --package nelavista-api --extra dev`
+from the repository root, then use `make api-dev`, `make worker-dev` and
+`make test`. No database schema or public API path changed in this move.
+
+**Release prerequisite:** Update each existing V2 API and worker launch command or
+working directory that still uses the previous path before deploying this branch.
+Do not alter the V1 service or apply a production migration for this rename.
+
 
 Nelavista V2 API — **FastAPI modular monolith** (ADR-0001). It is the only writer of the V2 database.
 

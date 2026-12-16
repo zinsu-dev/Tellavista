@@ -21,7 +21,7 @@ from sqlalchemy import (
     create_engine,
 )
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 
 from tools.export_v1 import export_database  # noqa: E402

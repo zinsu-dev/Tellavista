@@ -9,7 +9,7 @@ help: ## Show this help
 # ---------------------------------------------------------------- setup / infra
 bootstrap: ## Install JS + Python deps and git hooks (<15 min, web + API)
 	pnpm install
-	uv sync --all-packages || pip install -e apps/api
+	uv sync --all-packages || pip install -e backend
 	pre-commit install || echo "pre-commit not installed; run: pip install pre-commit"
 	@echo "Bootstrap done. Next: make up && make seed-local; then make api-dev and make worker-dev (two terminals) and make dev (a third)."
 
@@ -30,10 +30,10 @@ dev: ## Run web + admin together (start the API with `make api-dev` first)
 	pnpm dev
 
 api-dev: ## Run the API only (http://localhost:8000)
-	uv run --package nelavista-api uvicorn app.main:app --reload --port 8000 --app-dir apps/api
+	uv run --package nelavista-api uvicorn app.main:app --reload --port 8000 --app-dir backend
 
 worker-dev: ## Run the background worker only (sends queued email)
-	cd apps/api && uv run --package nelavista-api python -m app.worker
+	cd backend && uv run --package nelavista-api python -m app.worker
 
 web-dev: ## Run the web app only (http://localhost:5173)
 	pnpm --filter @nelavista/web dev
@@ -60,7 +60,7 @@ format: ## Format (prettier + ruff)
 	uv run ruff format . || ruff format .
 
 test: ## Run V2 API tests
-	cd apps/api && python -m pytest -q
+	cd backend && uv run --locked --package nelavista-api --extra dev python -m pytest -q
 
 test-v1: ## Run V1 tests (never run migrations/seed alongside this)
 	python -m pytest tests/
@@ -70,10 +70,10 @@ load-test: ## Read-path p95 vs the 300 ms budget (F6; needs a running API + acco
 		--email "$(EMAIL)" --password "$(PASSWORD)"
 
 db-upgrade: ## Apply V2 API migrations (names its target first)
-	uv run --package nelavista-api alembic -c apps/api/alembic.ini upgrade head
+	uv run --package nelavista-api alembic -c backend/alembic.ini upgrade head
 
 db-heads: ## Show V2 API migration heads (must be exactly one)
-	uv run --package nelavista-api alembic -c apps/api/alembic.ini heads
+	uv run --package nelavista-api alembic -c backend/alembic.ini heads
 
 api-client: ## Regenerate the typed API client
 	pnpm generate:api-client

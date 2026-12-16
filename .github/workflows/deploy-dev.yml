@@ -6,7 +6,7 @@ on:
   push:
     branches: [develop]
     paths:
-      - 'apps/api/**'
+      - 'backend/**'
       - 'apps/web/**'
       - 'apps/admin/**'
       - 'packages/**'

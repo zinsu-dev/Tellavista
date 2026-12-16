@@ -1,6 +1,6 @@
 """Seed V1's live campus maps (University of Abuja, LASU) into V2. No fake data.
 
-    apps\\api\\.venv\\Scripts\\python.exe -m tools.seed_campus_map
+    backend\\.venv\\Scripts\\python.exe -m tools.seed_campus_map
 
 Idempotent: points are matched on (university, title) and a map view is only
 written when the university has none, so a re-run never overwrites an operator's
@@ -14,7 +14,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
-sys.path.insert(0, str(REPO_ROOT / "apps" / "api"))
+sys.path.insert(0, str(REPO_ROOT / "backend"))
 
 from tools.prodguard import guard  # noqa: E402
 

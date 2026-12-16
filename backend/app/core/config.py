@@ -17,7 +17,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 AppEnv = Literal["local", "dev", "prod"]
 
 # Repo-root/packages/config/versions.json — the single source of version truth.
-_VERSIONS_FILE = Path(__file__).resolve().parents[4] / "packages" / "config" / "versions.json"
+_VERSIONS_FILE = Path(__file__).resolve().parents[3] / "packages" / "config" / "versions.json"
 # V2 reads its own env files only. The V1 app has a separate root .env; loading
 # that here would let V1's DATABASE_URL/SECRET_KEY leak into V2 (ADR-0002).
 _API_DIR = Path(__file__).resolve().parents[2]

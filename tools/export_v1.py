@@ -2,7 +2,7 @@
 
     $env:V1_DATABASE_URL = "<V1 external Postgres URL>"
     $env:PRODGUARD_ALLOW = "1"   # a remote database is treated as production
-    apps/api/.venv/Scripts/python.exe -m tools.export_v1 --out v1-export.json
+    backend/.venv/Scripts/python.exe -m tools.export_v1 --out v1-export.json
 
 This tool is **read-only**: it sets the transaction read-only before it queries
 anything. It never imports V1's Flask app and never writes to V1.
