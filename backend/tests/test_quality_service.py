@@ -26,12 +26,12 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
-from app.models.engagement import Notification
-from app.models.ledger import EarningLine
-from app.models.quality import QualityConsequence, QualityRecord, QualityStandard
-from app.models.verification import AT_RISK, SUSPENDED, VERIFIED, Assessment
-from app.services.verification import state
-from app.services.work import quality
+from communications.engagement_models import Notification
+from money.models import EarningLine
+from verification.models import AT_RISK, SUSPENDED, VERIFIED, Assessment
+from verification.services import state
+from work.quality_models import QualityConsequence, QualityRecord, QualityStandard
+from work.services import quality
 
 
 def _setup(db: Session, *, rate_minor: int = 1_000, verified: bool = True):
@@ -49,7 +49,7 @@ def _setup(db: Session, *, rate_minor: int = 1_000, verified: bool = True):
 
 
 def _submit(db: Session, student, assignment, payload: dict, key: str):
-    from app.services.work import delivery
+    from work.services import delivery
 
     submission, _ = delivery.submit_work(
         db, student, assignment_id=assignment.id, payload=payload, client_key=key

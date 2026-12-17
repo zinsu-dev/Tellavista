@@ -14,9 +14,9 @@ from sqlalchemy import inspect, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.models.admin import ROLE_STUDENT, Role
-from app.models.identity import User
-from app.models.matching import (
+from identity.models import User
+from operations.access_models import ROLE_STUDENT, Role
+from opportunities.models import (
     GAP_MISSING,
     OPPORTUNITY_EXTERNAL,
     OPPORTUNITY_MANAGED,
@@ -25,9 +25,9 @@ from app.models.matching import (
     Requirement,
     SkillGap,
 )
-from app.models.skills import LearningPath, Skill
-from app.models.verification import Assessment
-from app.models.work import (
+from skills.models import LearningPath, Skill
+from verification.models import Assessment
+from work.models import (
     Assignment,
     Cohort,
     CohortMember,

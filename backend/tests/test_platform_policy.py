@@ -21,11 +21,11 @@ from sqlalchemy import select
 
 from app.core.errors import ApiError
 from app.core.security import create_access_token
-from app.models.admin import ROLE_SUPER_ADMIN, AuditLog
-from app.models.platform import PlatformSettings
-from app.services.money import ledger, payouts
-from app.services.platform import settings as policy
-from app.services.work import delivery
+from money.services import ledger, payouts
+from operations.access_models import ROLE_SUPER_ADMIN, AuditLog
+from platform_policy.models import PlatformSettings
+from platform_policy.services import settings as policy
+from work.services import delivery
 
 PREFIX = "/v1"
 

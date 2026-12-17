@@ -21,9 +21,9 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.models.admin import ROLE_OPS_ADMIN, ROLE_STUDENT, SEED_ROLES, AuditLog, Role
-from app.models.identity import User, UserProfile
 from app.seed.roles import seed_roles
+from identity.models import User, UserProfile
+from operations.access_models import ROLE_OPS_ADMIN, ROLE_STUDENT, SEED_ROLES, AuditLog, Role
 
 EXPECTED_TABLES = {
     "audit_logs",

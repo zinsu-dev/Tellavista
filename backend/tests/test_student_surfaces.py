@@ -14,10 +14,10 @@ from factories import (
 from sqlalchemy import select
 
 from app.core.security import create_access_token
-from app.models.identity import User
-from app.models.verification import EVIDENCE_QUALITY_RECORD, SUSPENDED
-from app.models.work import Cohort
-from app.services.verification import state
+from identity.models import User
+from verification.models import EVIDENCE_QUALITY_RECORD, SUSPENDED
+from verification.services import state
+from work.models import Cohort
 
 PREFIX = "/v1"
 

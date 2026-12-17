@@ -17,8 +17,8 @@ from sqlalchemy.orm import Session
 
 from academia.models import Course, Enrolment, Material, MaterialChunk
 from app.core.errors import ApiError
-from app.models.identity import User
-from app.services.ai.provider import ContextChunk, terms
+from app.integrations.ai.provider import ContextChunk, terms
+from identity.models import User
 
 
 def enrolled_course_ids(db: Session, user: User) -> set[int]:

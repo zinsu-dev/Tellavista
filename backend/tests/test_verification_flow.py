@@ -13,17 +13,17 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
-from app.models.skills import STATUS_PUBLISHED, LearningPath, LearningPathStep, Lesson
-from app.models.verification import (
+from skills.models import STATUS_PUBLISHED, LearningPath, LearningPathStep, Lesson
+from skills.services import learning
+from verification.models import (
     Assessment,
     AssessmentTask,
     TranscriptEntry,
     VerificationEvent,
     VerificationRecord,
 )
-from app.services.skills import learning
-from app.services.verification import assessments, state
-from app.services.verification import transcript as transcript_service
+from verification.services import assessments, state
+from verification.services import transcript as transcript_service
 
 
 def _assessment(db: Session, *, threshold: int = 80):

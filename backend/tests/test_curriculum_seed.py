@@ -18,7 +18,8 @@ from academia.models import (
     Topic,
     University,
 )
-from app.models.skills import (
+from app.seed import curriculum
+from skills.models import (
     STATUS_PUBLISHED,
     LearningPath,
     LearningPathStep,
@@ -26,9 +27,8 @@ from app.models.skills import (
     Skill,
     TaskTemplate,
 )
-from app.models.verification import Assessment, AssessmentTask, PracticalTask
-from app.seed import curriculum
-from app.services.skills.tasks import validate
+from skills.services.tasks import validate
+from verification.models import Assessment, AssessmentTask, PracticalTask
 
 
 def _department(db) -> int:

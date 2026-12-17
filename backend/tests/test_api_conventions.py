@@ -16,11 +16,11 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError, register_exception_handlers
+from app.core.idempotency import IdempotencyStore
 from app.core.pagination import decode_cursor, encode_cursor, paginate, resolve_limit
 from app.core.request_id import RequestIdMiddleware
 from app.main import app as real_app
-from app.models.skills import Skill
-from app.services.idempotency import IdempotencyStore
+from skills.models import Skill
 
 
 def _mini_app() -> FastAPI:

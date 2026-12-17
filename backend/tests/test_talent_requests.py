@@ -16,10 +16,10 @@ from sqlalchemy import func, select
 from app.core import ratelimit
 from app.core.config import get_settings
 from app.core.security import create_access_token
-from app.models.admin import AuditLog
-from app.models.jobs import Job
-from app.models.talent_requests import TalentRequest
 from app.worker import tasks
+from app.worker.models import Job
+from operations.access_models import AuditLog
+from talent_requests.models import TalentRequest
 
 VALID = {
     "company": "Example Ltd",

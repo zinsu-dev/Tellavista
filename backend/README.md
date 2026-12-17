@@ -48,8 +48,25 @@ quality, money, talent, academia and ops. Phase 9/10 work is release and hardeni
 (`docs/build/REMAINING_WORK.md` is the build tracker; UI readiness is in
 `docs/v2-ui/AUDIT.md`).
 
-### Feature-first layout pilot
+### Feature packages
 
-Start in `backend/academia/` for the student dashboard, courses, study materials, CBT, and campus services.
-The feature owns its routes, schemas, models, and services. Shared database setup and
-router registration stay in `backend/app/`. Public API paths and migration history are unchanged.
+Each feature owns its API routes, Pydantic schemas, models and services where applicable.
+
+| Package | Owns |
+| --- | --- |
+| `academia` | Student dashboard, courses, study materials, Ask and CBT |
+| `campus` | Campus maps, campus information and university coverage |
+| `identity` | Registration, authentication, two-factor, profile and onboarding |
+| `skills`, `verification` | Skills catalogue and practice; assessments, evidence and transcripts |
+| `discover`, `gigs` | Curated student listings; external paid gig provider integrations |
+| `opportunities` | Managed opportunity catalogue, eligibility and matching |
+| `talent`, `talent_requests` | Talent profiles and applications; employer intake and review |
+| `work`, `money` | Assignments and quality review; ledger, earnings, payouts and reconciliation |
+| `communications` | Announcements, newsletter, notifications and messaging records |
+| `operations` | Staff views, audit and V1 imports |
+| `platform_policy` | Platform settings and impact views (not Python's standard-library `platform`) |
+
+Keep application wiring and shared infrastructure in `app/`: the FastAPI entry
+point, versioned router, database and model registry, worker runtime, integrations
+and cross-cutting utilities. Persisted table names, API fields and routes, worker
+entrypoints, and environment variable names are unchanged.

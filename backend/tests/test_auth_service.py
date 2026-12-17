@@ -17,10 +17,10 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
 from app.core.security import hash_token
-from app.models.admin import ROLE_STUDENT, AuditLog, Role
-from app.models.identity import Consent, RefreshToken, User
-from app.models.jobs import Job
-from app.services.identity import auth
+from app.worker.models import Job
+from identity.models import Consent, RefreshToken, User
+from identity.services import auth
+from operations.access_models import ROLE_STUDENT, AuditLog, Role
 
 PASSWORD = "correct horse battery"
 

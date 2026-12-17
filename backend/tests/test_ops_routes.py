@@ -21,12 +21,12 @@ from sqlalchemy import select
 
 from academia.models import University
 from app.core.security import create_access_token
-from app.models.admin import AuditLog
-from app.models.identity import User
-from app.models.matching import Opportunity
-from app.models.ops import CampusInfo
-from app.services.money import ledger
-from app.services.skills import learning
+from campus.models import CampusInfo
+from identity.models import User
+from money.services import ledger
+from operations.access_models import AuditLog
+from opportunities.models import Opportunity
+from skills.services import learning
 
 
 def _headers(user) -> dict:

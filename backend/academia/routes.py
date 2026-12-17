@@ -34,7 +34,7 @@ from academia.services import cbt, courses, dashboard, materials
 from app.api.deps import get_current_user, require_flag
 from app.core import flags
 from app.db.session import get_db
-from app.models.identity import User
+from identity.models import User
 
 router = APIRouter(
     prefix="/academia",

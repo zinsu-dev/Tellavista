@@ -8,10 +8,10 @@ from __future__ import annotations
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
+from app.api.openapi import NelavistaAPI
 from app.api.v1.router import api_v1_router
 from app.core.config import get_settings
 from app.core.errors import register_exception_handlers
@@ -25,7 +25,7 @@ settings = get_settings()  # raises RuntimeError on invalid config
 
 
 @asynccontextmanager
-async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+async def lifespan(_app: NelavistaAPI) -> AsyncIterator[None]:
     """Migrate, then refuse to serve code the database does not support.
 
     Render's pre-deploy command is paid, so the API applies pending migrations
@@ -39,7 +39,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     yield
 
 
-app = FastAPI(
+app = NelavistaAPI(
     title="Nelavista API",
     version=__version__,
     docs_url=None if settings.is_prod else "/docs",

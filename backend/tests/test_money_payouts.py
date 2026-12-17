@@ -20,14 +20,14 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
-from app.models.ledger import (
+from money.models import (
     EarningLine,
     LedgerTransaction,
     PayoutBatch,
     PayoutItem,
 )
-from app.services.money import ledger, payouts
-from app.services.work import delivery
+from money.services import ledger, payouts
+from work.services import delivery
 
 
 def _payable_setup(db: Session, *, rate_minor: int = 1_000, task_count: int = 1):

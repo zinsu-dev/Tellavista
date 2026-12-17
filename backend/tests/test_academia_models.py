@@ -29,8 +29,8 @@ from academia.models import (
     Topic,
     University,
 )
-from app.models.admin import ROLE_STUDENT, Role
-from app.models.identity import User
+from identity.models import User
+from operations.access_models import ROLE_STUDENT, Role
 
 EXPECTED_TABLES = {
     "academic_sessions",

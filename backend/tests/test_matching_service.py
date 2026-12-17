@@ -12,12 +12,12 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
-from app.models.identity import UserLanguage
-from app.models.matching import SkillGap
-from app.models.quality import CONSEQUENCE_RESTRICT_MATCHING, QualityConsequence
-from app.models.skills import STATUS_PUBLISHED, LearningPath
-from app.models.verification import Assessment
-from app.services.matching import engine, opportunities
+from identity.models import UserLanguage
+from opportunities.models import SkillGap
+from opportunities.services import engine, opportunities
+from skills.models import STATUS_PUBLISHED, LearningPath
+from verification.models import Assessment
+from work.quality_models import CONSEQUENCE_RESTRICT_MATCHING, QualityConsequence
 
 
 def _published_path(db: Session, skill_id: int) -> LearningPath:

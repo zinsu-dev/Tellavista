@@ -28,8 +28,8 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.db.base import Base, TimestampMixin
-from app.models.admin import JSONPayload
+from app.db.model_base import Base, TimestampMixin
+from operations.access_models import JSONPayload
 
 
 class University(Base, TimestampMixin):

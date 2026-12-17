@@ -13,13 +13,13 @@ from sqlalchemy import select
 from academia.models import Course, Department, Faculty, Material, University
 from app.db.base import Base
 from app.db.session import SessionLocal, engine
-from app.models.admin import ROLE_STUDENT, Role
-from app.models.identity import User
-from app.models.platform import PlatformSettings
 from app.seed import all_language, campus_map, curriculum, futa, student_opportunities
 from app.seed.gig_providers import seed_gig_providers
 from app.seed.roles import seed_roles
-from app.services.platform.settings import get_platform_settings
+from identity.models import User
+from operations.access_models import ROLE_STUDENT, Role
+from platform_policy.models import PlatformSettings
+from platform_policy.services.settings import get_platform_settings
 
 FAKE_DOMAIN = "example.test"
 

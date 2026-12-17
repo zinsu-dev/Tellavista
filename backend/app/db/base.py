@@ -1,47 +1,24 @@
-"""Declarative base and model registry.
+"""Declarative base and explicit model registry for runtime and Alembic."""
 
-Alembic autogenerate imports ``Base`` from here; every model module must be
-imported below so its tables are registered on the metadata.
-"""
-from __future__ import annotations
-
-from datetime import datetime
-
-from sqlalchemy import DateTime, func
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
-
-
-class Base(DeclarativeBase):
-    """Base class for all V2 models."""
-
-
-class TimestampMixin:
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
-    )
-
-
-# Import model modules for metadata registration (side-effect imports).
-# `admin` must come before `identity`: identity's User/CreatedBy relationships
-# resolve the Role class by name from this registry.
+# Register feature models on the shared SQLAlchemy metadata for Alembic.
 from academia import models as academia_models  # noqa: E402,F401
-from app.models import (  # noqa: E402,F401  (noqa: isort)
-    admin,
-    comms,
-    discover,
-    engagement,
-    gigs,
-    identity,
-    jobs,
-    ledger,
-    matching,
-    ops,
-    platform,
-    quality,
-    skills,
-    talent,
-    talent_requests,
-    verification,
-    work,
-)
+from app.db.model_base import Base as Base
+from app.db.model_base import TimestampMixin as TimestampMixin
+from app.worker import models as worker_models  # noqa: E402,F401
+from campus import models as campus_models  # noqa: E402,F401
+from communications import engagement_models as communications_engagement_models  # noqa: E402,F401
+from communications import models as communications_models  # noqa: E402,F401
+from discover import models as discover_models  # noqa: E402,F401
+from gigs import models as gigs_models  # noqa: E402,F401
+from identity import models as identity_models  # noqa: E402,F401
+from money import models as money_models  # noqa: E402,F401
+from operations import access_models as operations_access_models  # noqa: E402,F401
+from operations import models as operations_models  # noqa: E402,F401
+from opportunities import models as opportunities_models  # noqa: E402,F401
+from platform_policy import models as platform_policy_models  # noqa: E402,F401
+from skills import models as skills_models  # noqa: E402,F401
+from talent import models as talent_models  # noqa: E402,F401
+from talent_requests import models as talent_requests_models  # noqa: E402,F401
+from verification import models as verification_models  # noqa: E402,F401
+from work import models as work_models  # noqa: E402,F401
+from work import quality_models as work_quality_models  # noqa: E402,F401

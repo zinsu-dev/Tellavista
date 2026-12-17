@@ -7,6 +7,7 @@ from sqlalchemy import create_engine, event
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import get_settings
+from app.db import base as model_registry  # noqa: F401 (register feature models before querying)
 
 _settings = get_settings()
 _is_sqlite = _settings.DATABASE_URL.startswith("sqlite")

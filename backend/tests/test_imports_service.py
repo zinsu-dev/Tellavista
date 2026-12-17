@@ -11,9 +11,9 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
-from app.models.identity import User, UserProfile
-from app.models.ops import ImportRun
-from app.services.imports import v1 as importer
+from identity.models import User, UserProfile
+from operations.models import ImportRun
+from operations.services.imports import v1 as importer
 
 EXPORT = {
     "users": [
@@ -215,7 +215,7 @@ def test_long_v1_prose_is_clipped_instead_of_failing_the_import(db: Session) -> 
     }
     importer.run_import(db, data=export, mode="apply")
 
-    from app.models.skills import LearningPath, Skill
+    from skills.models import LearningPath, Skill
 
     path = db.scalars(
         select(LearningPath).where(LearningPath.slug == "ui-ux-design-path")

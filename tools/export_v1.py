@@ -8,7 +8,7 @@ This tool is **read-only**: it sets the transaction read-only before it queries
 anything. It never imports V1's Flask app and never writes to V1.
 
 The output is consumed by Admin -> Imports (dry run first) or by
-``app.services.imports.v1.run_import``.
+``operations.services.imports.v1.run_import``.
 
 If a table is missing, that section is exported empty and the reason is listed in
 ``meta.warnings`` so the operator can see it before applying.

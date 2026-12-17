@@ -16,25 +16,25 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.security import hash_password
-from app.models.admin import (
+from identity.models import User, UserProfile
+from operations.access_models import (
     ROLE_OPS_ADMIN,
     ROLE_REVIEWER,
     ROLE_STUDENT,
     Role,
 )
-from app.models.identity import User, UserProfile
-from app.models.matching import Opportunity
-from app.models.skills import Skill, TaskTemplate
-from app.models.verification import VERIFIED, VerificationRecord
-from app.models.work import (
+from opportunities.models import Opportunity
+from opportunities.services import opportunities
+from skills.models import Skill, TaskTemplate
+from verification.models import VERIFIED, VerificationRecord
+from work.models import (
     MEMBER_ACTIVE,
     Assignment,
     Cohort,
     CohortMember,
     Project,
 )
-from app.services.matching import opportunities
-from app.services.work import cohorts
+from work.services import cohorts
 
 
 def unique(prefix: str) -> str:

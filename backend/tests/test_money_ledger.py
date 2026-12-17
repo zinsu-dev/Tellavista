@@ -21,7 +21,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
-from app.models.ledger import (
+from money.models import (
     ACCOUNT_DEPARTMENT_PAYABLE,
     ACCOUNT_ESCROW,
     ACCOUNT_PLATFORM_REVENUE,
@@ -31,8 +31,8 @@ from app.models.ledger import (
     LedgerEntry,
     LedgerTransaction,
 )
-from app.services.money import ledger
-from app.services.work import delivery
+from money.services import ledger
+from work.services import delivery
 
 
 def _setup(db: Session, *, rate_minor: int = 1_000):

@@ -11,8 +11,8 @@ from sqlalchemy import select
 
 from academia.models import Course, Department, Faculty, University
 from app.core.security import create_access_token
-from app.models.skills import STATUS_PUBLISHED, LearningPath, Lesson, TaskTemplate
-from app.models.verification import PracticalSubmission, PracticalTask
+from skills.models import STATUS_PUBLISHED, LearningPath, Lesson, TaskTemplate
+from verification.models import PracticalSubmission, PracticalTask
 
 
 def _headers(user) -> dict:
@@ -113,7 +113,7 @@ def test_the_course_list_can_be_filtered_by_level(api) -> None:
     )
     db.flush()
 
-    from app.services.identity import onboarding
+    from identity.services import onboarding
 
     all_levels = onboarding.list_courses(db, department.id)
     only_200 = onboarding.list_courses(db, department.id, level="200")

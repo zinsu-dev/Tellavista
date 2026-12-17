@@ -9,23 +9,23 @@ from fastapi import APIRouter
 
 from academia import routes as academia_routes
 from app.api.v1 import health
-from app.api.v1.domains.campus import routes as campus_routes
-from app.api.v1.domains.comms import routes as comms_routes
-from app.api.v1.domains.discover import routes as discover_routes
-from app.api.v1.domains.gigs import routes as gig_routes
-from app.api.v1.domains.identity import onboarding_routes, profile_routes
-from app.api.v1.domains.identity import routes as identity_routes
-from app.api.v1.domains.money import routes as money_routes
-from app.api.v1.domains.opportunities import routes as opportunity_routes
-from app.api.v1.domains.ops import routes as ops_routes
-from app.api.v1.domains.platform import routes as platform_routes
-from app.api.v1.domains.skills import content_routes as skills_content_routes
-from app.api.v1.domains.skills import language_routes as skills_language_routes
-from app.api.v1.domains.skills import routes as skills_routes
-from app.api.v1.domains.talent import routes as talent_routes
-from app.api.v1.domains.talent_requests import routes as talent_request_routes
-from app.api.v1.domains.verification import routes as verification_routes
-from app.api.v1.domains.work import routes as work_routes
+from campus import routes as campus_routes
+from communications import routes as communications_routes
+from discover import routes as discover_routes
+from gigs import routes as gigs_routes
+from identity import onboarding_routes, profile_routes
+from identity import routes as identity_routes
+from money import routes as money_routes
+from operations import routes as operations_routes
+from opportunities import routes as opportunities_routes
+from platform_policy import routes as platform_policy_routes
+from skills import content_routes as skills_content_routes
+from skills import language_routes as skills_language_routes
+from skills import routes as skills_routes
+from talent import routes as talent_routes
+from talent_requests import routes as talent_requests_routes
+from verification import routes as verification_routes
+from work import routes as work_routes
 
 api_v1_router = APIRouter()
 api_v1_router.include_router(health.router)
@@ -44,7 +44,7 @@ api_v1_router.include_router(skills_content_routes.router)
 api_v1_router.include_router(verification_routes.router)
 
 # Phase 4/7 — opportunities, matching and the Talent profile.
-api_v1_router.include_router(opportunity_routes.router)
+api_v1_router.include_router(opportunities_routes.router)
 api_v1_router.include_router(talent_routes.router)
 
 # Discover: verified third-party student opportunities (scholarships, fellowships,
@@ -68,22 +68,22 @@ api_v1_router.include_router(campus_routes.router)
 
 # Platform policy (G1–G5): currency, payout thresholds, age rules, terms and
 # curriculum ownership. The public config endpoint is read by every client.
-api_v1_router.include_router(platform_routes.router)
+api_v1_router.include_router(platform_policy_routes.router)
 
 # Internal tools: imports, support lookup, audit trail, the overview aggregate.
-api_v1_router.include_router(ops_routes.router)
+api_v1_router.include_router(operations_routes.router)
 
 # Communications: /announcements (in-product read), the public double opt-in
 # (/newsletter/subscribe, /newsletter/confirm, /newsletter/unsubscribe), the
 # signed-in /me/newsletter choice and the /ops announcements + newsletter
 # administration behind comms.read/write.
-api_v1_router.include_router(comms_routes.public_router)
+api_v1_router.include_router(communications_routes.public_router)
 
 # Employer talent requests: the public /hire intake (POST /talent-requests,
 # unauthenticated, rate-limited) and the /ops/talent-requests queue behind
 # talent_requests.read/write.
-api_v1_router.include_router(talent_request_routes.router)
+api_v1_router.include_router(talent_requests_routes.router)
 # Gigs: paid work a provider (not Nelavista) offers and pays for -- the student
 # feed under /gigs and the /ops/gigs + /ops/gig-providers tools behind gigs.*.
 # Separate from managed Work: nothing here touches the ledger.
-api_v1_router.include_router(gig_routes.router)
+api_v1_router.include_router(gigs_routes.router)

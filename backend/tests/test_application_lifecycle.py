@@ -13,8 +13,8 @@ from factories import make_opportunity, make_ops, make_user, unique
 from sqlalchemy import select
 
 from app.core.security import create_access_token
-from app.models.admin import AuditLog
-from app.models.talent import (
+from operations.access_models import AuditLog
+from talent.models import (
     APPLICATION_ACCEPTED,
     APPLICATION_APPLIED,
     APPLICATION_COMPLETED,

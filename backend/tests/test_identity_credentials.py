@@ -18,8 +18,7 @@ from sqlalchemy import inspect, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.models.admin import ROLE_STUDENT, Role
-from app.models.identity import (
+from identity.models import (
     REVOKE_REUSE_DETECTED,
     Consent,
     EmailToken,
@@ -27,6 +26,7 @@ from app.models.identity import (
     RefreshToken,
     User,
 )
+from operations.access_models import ROLE_STUDENT, Role
 
 EXPECTED_TABLES = {"refresh_tokens", "email_tokens", "consents", "idempotency_keys"}
 

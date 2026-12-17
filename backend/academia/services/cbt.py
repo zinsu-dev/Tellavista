@@ -22,7 +22,7 @@ from academia.models import (
 )
 from academia.services.materials import enrolled_course_ids
 from app.core.errors import ApiError
-from app.models.identity import User
+from identity.models import User
 
 STRENGTH_THRESHOLD = 75
 WEAKNESS_THRESHOLD = 50

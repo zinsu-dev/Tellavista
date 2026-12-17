@@ -12,15 +12,15 @@ from factories import make_ops, make_user
 from sqlalchemy import select
 
 from app.core.security import create_access_token
-from app.models.admin import AuditLog
-from app.models.discover import (
+from app.seed import student_opportunities as seed
+from discover.models import (
     StudentOpportunity,
     StudentOpportunityApplication,
     StudentOpportunityReport,
     StudentOpportunitySave,
 )
-from app.seed import student_opportunities as seed
-from app.services.discover import catalog
+from discover.services import catalog
+from operations.access_models import AuditLog
 
 TODAY = date(2026, 11, 16)
 

@@ -14,10 +14,10 @@ from sqlalchemy import inspect, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.models.admin import ROLE_STUDENT, Role
-from app.models.identity import User
-from app.models.skills import Skill
-from app.models.verification import (
+from identity.models import User
+from operations.access_models import ROLE_STUDENT, Role
+from skills.models import Skill
+from verification.models import (
     EVIDENCE_ASSESSMENT,
     UNVERIFIED,
     VERIFIED,

@@ -15,11 +15,11 @@ from sqlalchemy import select
 from app.core import ratelimit
 from app.core.errors import ApiError
 from app.core.security import create_access_token, hash_token
-from app.models.engagement import PushDevice
-from app.models.identity import User
-from app.models.jobs import DONE, Job
-from app.services.identity import auth, twofa
+from app.worker.models import DONE, Job
 from app.worker.scheduler import enqueue_scheduled
+from communications.engagement_models import PushDevice
+from identity.models import User
+from identity.services import auth, twofa
 
 # RFC 6238's SHA-1 secret, base32-encoded, for the published test vectors.
 RFC_SECRET = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ"
@@ -404,7 +404,7 @@ def test_web_push_is_skipped_without_vapid_keys(monkeypatch) -> None:
 
 def test_the_public_config_carries_the_web_push_key_only(monkeypatch, db) -> None:
     from app.core.config import get_settings
-    from app.services.platform import settings as policy
+    from platform_policy.services import settings as policy
 
     monkeypatch.setattr(get_settings(), "VAPID_PUBLIC_KEY", "public-test-key")
     row = policy.get_platform_settings(db)

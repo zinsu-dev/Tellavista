@@ -18,7 +18,7 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models.gigs import GigProvider
+from gigs.models import GigProvider
 
 MANUAL_RECHECK_HOURS = 14 * 24
 

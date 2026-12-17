@@ -10,7 +10,7 @@ from __future__ import annotations
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models.admin import SEED_ROLES, Role
+from operations.access_models import SEED_ROLES, Role
 
 
 def seed_roles(db: Session) -> int:

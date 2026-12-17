@@ -16,9 +16,9 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.models.admin import ROLE_STUDENT, Role
-from app.models.identity import User
-from app.models.skills import (
+from identity.models import User
+from operations.access_models import ROLE_STUDENT, Role
+from skills.models import (
     STATUS_DRAFT,
     LearningPath,
     LearningPathStep,

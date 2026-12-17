@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from academia.models import Course, Department, Faculty, University
 from app.seed import futa
-from app.services.imports import v1 as importer
+from operations.services.imports import v1 as importer
 
 
 def test_futa_seed_contains_only_the_verified_svg_course_list(db: Session) -> None:

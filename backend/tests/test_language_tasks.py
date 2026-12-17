@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from app.services.skills.language_tasks import (
+from skills.services.language_tasks import (
     chrf,
     public_task_spec,
     score_task,
     validate_task_spec,
     word_error_rate,
 )
-from app.services.skills.tasks import validate
+from skills.services.tasks import validate
 
 LABELING_SPEC = {
     "kind": "labeling",

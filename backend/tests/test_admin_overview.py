@@ -16,9 +16,10 @@ from factories import make_assignment, make_opportunity, make_ops, make_project,
 from sqlalchemy import select
 
 from app.core.security import create_access_token
-from app.models.ops import ImportRun, UniversityWaitlist
-from app.models.verification import PracticalSubmission
-from app.models.work import Submission
+from campus.models import UniversityWaitlist
+from operations.models import ImportRun
+from verification.models import PracticalSubmission
+from work.models import Submission
 
 
 def _headers(user) -> dict:
@@ -82,7 +83,7 @@ def test_counts_match_the_rows_they_describe(api) -> None:
     db.add(ImportRun(source="v1_export", mode="dry_run", status="done"))
 
     # An audit row, so the overview proves it reads the trail it always shows.
-    from app.services import audit
+    from operations.services import audit
 
     audit.record(db, action="overview.test", actor_user_id=ops.id, target_type="test", target_id=1)
     db.commit()
@@ -167,8 +168,8 @@ def test_the_overview_does_not_include_a_reviewed_submission(api) -> None:
 def _first_practical_task_id(db) -> int:
     """Practical tasks are seeded reference data; if none exists the test creates
     the row it needs rather than depending on a seed ordering."""
-    from app.models.skills import Skill
-    from app.models.verification import PracticalTask
+    from skills.models import Skill
+    from verification.models import PracticalTask
 
     existing = db.scalar(select(PracticalTask.id).order_by(PracticalTask.id).limit(1))
     if existing is not None:

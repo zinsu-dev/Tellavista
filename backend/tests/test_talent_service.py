@@ -24,10 +24,10 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
 from app.core.time import utcnow
-from app.models.identity import UserLanguage
-from app.models.talent import TalentShare
-from app.services.talent import profile as talent
-from app.services.work import delivery
+from identity.models import UserLanguage
+from talent.models import TalentShare
+from talent.services import profile as talent
+from work.services import delivery
 
 
 def _student_with_evidence(db: Session):

@@ -2,7 +2,9 @@ from __future__ import annotations
 
 from sqlalchemy import func, select
 
-from app.models.skills import (
+from app.seed import all_language
+from app.seed.all_skills import CATEGORIES, SKILLS, TRACKS
+from skills.models import (
     CareerTrack,
     CareerTrackStep,
     Lesson,
@@ -10,10 +12,8 @@ from app.models.skills import (
     SkillCategory,
     TaskTemplate,
 )
-from app.models.verification import Assessment, AssessmentTask
-from app.seed import all_language
-from app.seed.all_skills import CATEGORIES, SKILLS, TRACKS
-from app.services.skills.tasks import practice_brief, validate
+from skills.services.tasks import practice_brief, validate
+from verification.models import Assessment, AssessmentTask
 
 
 def _has_key(value, key: str) -> bool:

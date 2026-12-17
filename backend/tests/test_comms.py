@@ -15,8 +15,8 @@ from sqlalchemy import func, select
 
 from app.core import ratelimit
 from app.core.security import create_access_token
-from app.models.comms import NewsletterSubscriber
-from app.models.jobs import Job
+from app.worker.models import Job
+from communications.models import NewsletterSubscriber
 
 
 @pytest.fixture(autouse=True)

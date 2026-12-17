@@ -35,8 +35,8 @@ from app.core.config import get_settings  # noqa: E402
 from app.core.security import hash_password  # noqa: E402
 from app.db.base import Base  # noqa: E402,F401  (register models before use)
 from app.db.session import SessionLocal, engine  # noqa: E402
-from app.models.admin import ROLE_STUDENT, ROLE_SUPER_ADMIN, Role  # noqa: E402
-from app.models.identity import User  # noqa: E402
+from operations.access_models import ROLE_STUDENT, ROLE_SUPER_ADMIN, Role  # noqa: E402
+from identity.models import User  # noqa: E402
 from app.seed.roles import seed_roles  # noqa: E402
 
 PASSWORD = "localdevpass123"

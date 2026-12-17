@@ -15,7 +15,7 @@ from collections.abc import Iterable
 from fastapi import Depends, HTTPException, status
 
 from app.core.errors import ApiError
-from app.models.admin import (
+from operations.access_models import (
     ROLE_COMPANY,
     ROLE_DEPARTMENT_REP,
     ROLE_OPS_ADMIN,

@@ -12,7 +12,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
-from app.api.v1.domains.identity.schemas import EnrolmentOut
+from identity.schemas import EnrolmentOut
 
 
 class TopicStatOut(BaseModel):

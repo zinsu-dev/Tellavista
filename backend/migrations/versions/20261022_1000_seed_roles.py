@@ -25,7 +25,7 @@ down_revision: str | None = "20261020_1000"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
-# Kept identical to app.models.admin.SEED_ROLES. The migration must be
+# Kept identical to operations.access_models.SEED_ROLES. The migration must be
 # self-contained (it cannot import application code), and the test suite compares
 # the two lists so they cannot drift.
 ROLES: tuple[tuple[str, str, bool], ...] = (

@@ -167,7 +167,7 @@ def _device_tokens(user_id: Any) -> list[str]:
     from sqlalchemy import select
 
     from app.db.session import SessionLocal
-    from app.models.engagement import PushDevice
+    from communications.engagement_models import PushDevice
 
     with SessionLocal() as db:
         return list(
@@ -187,7 +187,7 @@ def _web_subscriptions(user_id: Any) -> list[tuple[int, dict[str, Any]]]:
     from sqlalchemy import select
 
     from app.db.session import SessionLocal
-    from app.models.engagement import PushDevice
+    from communications.engagement_models import PushDevice
 
     with SessionLocal() as db:
         rows = db.execute(
@@ -204,7 +204,7 @@ def _web_subscriptions(user_id: Any) -> list[tuple[int, dict[str, Any]]]:
 def _revoke_push_device(device_id: int, reason: str) -> None:
     """Stop trying a dead endpoint. The browser registers again when it can."""
     from app.db.session import SessionLocal
-    from app.models.engagement import PushDevice
+    from communications.engagement_models import PushDevice
 
     with SessionLocal() as db:
         row = db.get(PushDevice, device_id)
@@ -255,7 +255,7 @@ def send_push(payload: dict[str, Any]) -> None:
     _send_web_push(payload, settings)
 
     from app.db.session import SessionLocal
-    from app.models.engagement import Notification
+    from communications.engagement_models import Notification
 
     notification_id = payload.get("notification_id")
     if notification_id:
@@ -331,7 +331,7 @@ def reconcile_daily(payload: dict[str, Any]) -> None:
     its own every day; a failure is a retry like any other job.
     """
     from app.db.session import SessionLocal
-    from app.services.money import reconcile
+    from money.services import reconcile
 
     with SessionLocal() as db:
         run = reconcile.run(db, actor=None, project=None)
@@ -349,7 +349,7 @@ def gig_sync(payload: dict[str, Any]) -> None:
     provider's own backoff decides when it is tried again.
     """
     from app.db.session import SessionLocal
-    from app.services.gigs import sync
+    from gigs.services import sync
 
     with SessionLocal() as db:
         runs = sync.sync_due_providers(db, triggered_by="schedule")

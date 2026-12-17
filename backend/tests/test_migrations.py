@@ -22,7 +22,7 @@ import pytest
 from sqlalchemy import create_engine, inspect, text
 
 from app.db.base import Base
-from app.models.admin import SEED_ROLES
+from operations.access_models import SEED_ROLES
 
 API_ROOT = Path(__file__).resolve().parents[1]
 POSTGRES_URL = "postgresql://ci:ci@localhost:5432/ci_offline"  # never connected to

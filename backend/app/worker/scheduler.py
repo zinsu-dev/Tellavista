@@ -15,8 +15,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
-from app.models.jobs import Job
-from app.services.jobs import enqueue
+from app.worker.jobs import enqueue
+from app.worker.models import Job
 
 # Gig sync: the job runs at most once per slot; each provider's own frequency
 # (and its terms' minimum interval) then decides whether it is actually called.

@@ -21,8 +21,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
-from app.models.work import Assignment, Submission
-from app.services.work import cohorts, delivery
+from work.models import Assignment, Submission
+from work.services import cohorts, delivery
 
 
 def _setup(db: Session):

@@ -13,8 +13,8 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models.jobs import DONE, FAILED, PENDING, RUNNING, Job
 from app.worker.errors import PermanentJobError
+from app.worker.models import DONE, FAILED, PENDING, RUNNING, Job
 from app.worker.tasks import HANDLERS
 
 logger = logging.getLogger(__name__)

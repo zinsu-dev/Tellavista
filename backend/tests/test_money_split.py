@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pytest
 
-from app.services.money.split import allocate, split_project_value
+from money.services.split import allocate, split_project_value
 
 
 def test_the_prd_example_is_exact() -> None:

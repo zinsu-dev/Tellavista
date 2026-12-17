@@ -26,7 +26,7 @@ from academia.models import (
 )
 from academia.services import cbt, materials
 from app.core.errors import ApiError
-from app.models.identity import User
+from identity.models import User
 
 
 def _assert_enrolled(db: Session, user: User, course: Course) -> Enrolment:

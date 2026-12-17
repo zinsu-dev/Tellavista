@@ -30,10 +30,10 @@ sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "backend"))
 
 from app.db.base import Base  # noqa: E402,F401  (import the model registry first)
-from app.models.admin import SEED_ROLES, Role  # noqa: E402
-from app.models.identity import User  # noqa: E402
+from operations.access_models import SEED_ROLES, Role  # noqa: E402
+from identity.models import User  # noqa: E402
 
-from app.services import audit  # noqa: E402
+from operations.services import audit  # noqa: E402
 from tools.prodguard import guard  # noqa: E402
 
 STAFF_ROLE_CODES = tuple(sorted(code for code, _name, is_staff in SEED_ROLES if is_staff))

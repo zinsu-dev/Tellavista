@@ -17,11 +17,11 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.security import create_access_token
-from app.models.admin import AuditLog
-from app.models.gigs import Gig, GigApplication, GigEvent, GigProvider, GigSave, GigSyncRun
 from app.seed.gig_providers import DEFAULT_PROVIDERS, seed_gig_providers
-from app.services.gigs import adapters, core, sync
-from app.services.gigs.adapters import JobicyAdapter, JsonFeedAdapter, ProviderError, parse_feed
+from gigs.models import Gig, GigApplication, GigEvent, GigProvider, GigSave, GigSyncRun
+from gigs.services import adapters, core, sync
+from gigs.services.adapters import JobicyAdapter, JsonFeedAdapter, ProviderError, parse_feed
+from operations.access_models import AuditLog
 
 NOW = datetime(2026, 11, 17, 12, 0, 0, tzinfo=UTC)
 
@@ -406,8 +406,8 @@ def test_migration_providers_match_the_seed() -> None:
 
 def test_gig_sync_is_scheduled_only_when_enabled(db: Session, monkeypatch) -> None:
     from app.core.config import get_settings
-    from app.models.jobs import Job
     from app.worker import scheduler, tasks
+    from app.worker.models import Job
 
     assert "gig_sync" in tasks.HANDLERS
     get_settings.cache_clear()

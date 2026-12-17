@@ -1,1 +1,1 @@
-"""Background worker: drains app.models.jobs with retry and backoff."""
+"""Background worker: drains app.worker.models with retry and backoff."""

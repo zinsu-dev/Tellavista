@@ -23,7 +23,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from academia.models import Course, Material, MaterialChunk, Question, Topic
-from app.models.skills import (
+from skills.models import (
     STATUS_PUBLISHED,
     LearningPath,
     LearningPathStep,
@@ -32,7 +32,7 @@ from app.models.skills import (
     SkillCategory,
     TaskTemplate,
 )
-from app.models.verification import Assessment, AssessmentTask, PracticalTask
+from verification.models import Assessment, AssessmentTask, PracticalTask
 
 SKILL_SLUG = "ai-data-annotation"
 PATH_SLUG = "ai-data-annotation-foundations"

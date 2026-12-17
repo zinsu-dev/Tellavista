@@ -5,7 +5,7 @@ researched programmes (not sample data), so this runs locally through
 `app.seed.local` and on a real database through `tools/seed_discover.py`, which is
 prod-guarded like every other seed.
 
-Trust rules (the same ones the ops console enforces, see `app.services.discover.catalog`):
+Trust rules (the same ones the ops console enforces, see `discover.services.catalog`):
 
 * Every entry goes through the same validation as an ops edit (http/https links only,
   a partner listing needs its agreement recorded, ...). An invalid entry is skipped.
@@ -31,12 +31,12 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.time import utcnow
-from app.models.discover import (
+from discover.models import (
     VERIFICATION_UNVERIFIED,
     VERIFICATION_VERIFIED,
     StudentOpportunity,
 )
-from app.services.discover import catalog
+from discover.services import catalog
 
 MANIFEST = Path(__file__).with_name("student_opportunities.json")
 SEED_MARKER = "[seed:opportunities]"

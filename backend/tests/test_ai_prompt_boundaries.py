@@ -1,7 +1,7 @@
 """Prompt-boundary coverage for the V2 Ask provider."""
 from __future__ import annotations
 
-from app.services.ai.provider import ContextChunk, OpenRouterProvider
+from app.integrations.ai.provider import ContextChunk, OpenRouterProvider
 
 
 def test_ask_escapes_untrusted_material_and_question_boundaries(monkeypatch) -> None:
@@ -44,7 +44,7 @@ def test_ask_escapes_untrusted_material_and_question_boundaries(monkeypatch) -> 
 
 
 def test_practice_validation_has_no_ai_prompt_path() -> None:
-    from app.services.skills import tasks
+    from skills.services import tasks
 
     assert "get_provider" not in tasks.__dict__
     assert "OpenRouterProvider" not in tasks.__dict__

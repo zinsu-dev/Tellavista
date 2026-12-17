@@ -12,15 +12,15 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
-from app.models.skills import (
+from skills.models import (
     STATUS_PUBLISHED,
     LearningPath,
     LearningPathStep,
     Lesson,
     LessonProgress,
 )
-from app.models.verification import TranscriptEntry, VerificationRecord
-from app.services.skills import learning, tasks
+from skills.services import learning, tasks
+from verification.models import TranscriptEntry, VerificationRecord
 
 
 def _path_with_two_lessons(db: Session):

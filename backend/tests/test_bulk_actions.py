@@ -25,12 +25,12 @@ from factories import (
 from sqlalchemy import func, select
 
 from app.core.security import create_access_token
-from app.models.ledger import PayoutBatch
-from app.models.quality import QualityReview
-from app.models.skills import LearningPath, Lesson, TaskTemplate
-from app.models.verification import PracticalSubmission, PracticalTask
-from app.models.work import Submission
-from app.services.money import ledger, payouts
+from money.models import PayoutBatch
+from money.services import ledger, payouts
+from skills.models import LearningPath, Lesson, TaskTemplate
+from verification.models import PracticalSubmission, PracticalTask
+from work.models import Submission
+from work.quality_models import QualityReview
 
 
 def _headers(user) -> dict:
@@ -348,7 +348,7 @@ def test_a_student_cannot_bulk_review_work(api) -> None:
 
 def _batch_with_earning(db, *, rate_minor: int = 1_000) -> tuple[PayoutBatch, int]:
     """A draft batch with one payable line, built through the real services."""
-    from app.services.work import delivery
+    from work.services import delivery
 
     ops = make_ops(db)
     creator = make_ops(db)

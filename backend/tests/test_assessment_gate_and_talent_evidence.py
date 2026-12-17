@@ -6,12 +6,12 @@ from factories import make_profile, make_skill, make_template, make_user, unique
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
-from app.models.identity import UserLanguage
-from app.models.skills import STATUS_PUBLISHED
-from app.models.verification import Assessment, AssessmentTask
-from app.services.skills import tasks
-from app.services.talent import profile as talent
-from app.services.verification import assessments, state, transcript
+from identity.models import UserLanguage
+from skills.models import STATUS_PUBLISHED
+from skills.services import tasks
+from talent.services import profile as talent
+from verification.models import Assessment, AssessmentTask
+from verification.services import assessments, state, transcript
 
 
 def _structured_assessment(db: Session):

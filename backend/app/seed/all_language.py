@@ -12,7 +12,8 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models.skills import (
+from app.seed.all_skills import CATEGORIES, SKILLS, TRACKS
+from skills.models import (
     STATUS_PUBLISHED,
     CareerTrack,
     CareerTrackStep,
@@ -23,8 +24,7 @@ from app.models.skills import (
     SkillCategory,
     TaskTemplate,
 )
-from app.models.verification import Assessment, AssessmentTask
-from app.seed.all_skills import CATEGORIES, SKILLS, TRACKS
+from verification.models import Assessment, AssessmentTask
 
 PROGRAM = "all"
 VALIDATOR = "all_language_task"

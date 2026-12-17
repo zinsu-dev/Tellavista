@@ -10,7 +10,7 @@ from __future__ import annotations
 from factories import make_skill, make_user
 
 from app.core.security import create_access_token
-from app.models.skills import (
+from skills.models import (
     STATUS_PUBLISHED,
     CareerTrack,
     CareerTrackStep,

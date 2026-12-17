@@ -20,13 +20,13 @@ from sqlalchemy import func, select
 
 from app.core.errors import ApiError
 from app.core.security import create_access_token
-from app.models.ledger import EarningLine, LedgerTransaction
-from app.models.skills import STATUS_PUBLISHED
-from app.models.verification import Assessment, AssessmentTask
-from app.services.matching import engine
-from app.services.money import ledger, payouts, reconcile
-from app.services.platform import settings as policy
-from app.services.work import cohorts, delivery, quality
+from money.models import EarningLine, LedgerTransaction
+from money.services import ledger, payouts, reconcile
+from opportunities.services import engine
+from platform_policy.services import settings as policy
+from skills.models import STATUS_PUBLISHED
+from verification.models import Assessment, AssessmentTask
+from work.services import cohorts, delivery, quality
 
 
 def test_assessment_to_one_settled_managed_earning(api) -> None:

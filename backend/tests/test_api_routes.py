@@ -24,14 +24,14 @@ from factories import (
 from fastapi.testclient import TestClient
 
 from app.core.security import create_access_token
-from app.models.identity import UserLanguage
-from app.models.skills import (
+from identity.models import UserLanguage
+from skills.models import (
     STATUS_PUBLISHED,
     LearningPath,
     LearningPathStep,
     Lesson,
 )
-from app.models.verification import Assessment, AssessmentTask
+from verification.models import Assessment, AssessmentTask
 
 
 def _headers(user) -> dict:

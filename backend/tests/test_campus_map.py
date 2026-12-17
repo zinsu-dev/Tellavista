@@ -13,11 +13,11 @@ from factories import make_ops, make_user, unique
 from sqlalchemy import func, select
 
 from academia.models import University
-from academia.services import campus_maps
 from app.core.security import create_access_token
-from app.models.admin import AuditLog
-from app.models.ops import CampusInfo, CampusMap
 from app.seed import campus_map as campus_seed
+from campus.models import CampusInfo, CampusMap
+from campus.services import campus_maps
+from operations.access_models import AuditLog
 
 
 def _headers(user) -> dict:

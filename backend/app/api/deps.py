@@ -14,7 +14,7 @@ from app.core import flags, ratelimit
 from app.core.errors import ApiError
 from app.core.security import decode_access_token
 from app.db.session import get_db
-from app.models.identity import User
+from identity.models import User
 
 
 def get_current_user(

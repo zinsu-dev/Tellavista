@@ -5,7 +5,7 @@ from __future__ import annotations
 from factories import make_skill, make_user, verify
 
 from app.core.security import create_access_token
-from app.models.skills import SkillCategory
+from skills.models import SkillCategory
 
 PREFIX = "/v1"
 
