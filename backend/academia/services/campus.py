@@ -9,7 +9,7 @@ from __future__ import annotations
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
-from app.models.academia import University
+from academia.models import University
 from app.models.identity import User
 from app.models.ops import CampusInfo
 from app.services.identity.onboarding import academic_context

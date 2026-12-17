@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from academia.services import campus
 from app.api.deps import get_current_user
 from app.api.v1.domains.identity.schemas import (
     AvailabilityIn,
@@ -30,7 +31,6 @@ from app.db.session import get_db
 from app.models.engagement import PushDevice
 from app.models.identity import Consent, User
 from app.services import notifications
-from app.services.academia import campus
 from app.services.identity import profile as profile_service
 from app.services.platform import settings as policy
 

@@ -25,8 +25,8 @@ class TimestampMixin:
 # Import model modules for metadata registration (side-effect imports).
 # `admin` must come before `identity`: identity's User/CreatedBy relationships
 # resolve the Role class by name from this registry.
+from academia import models as academia_models  # noqa: E402,F401
 from app.models import (  # noqa: E402,F401  (noqa: isort)
-    academia,
     admin,
     comms,
     discover,

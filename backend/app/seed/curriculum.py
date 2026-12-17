@@ -22,7 +22,7 @@ from __future__ import annotations
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models.academia import Course, Material, MaterialChunk, Question, Topic
+from academia.models import Course, Material, MaterialChunk, Question, Topic
 from app.models.skills import (
     STATUS_PUBLISHED,
     LearningPath,

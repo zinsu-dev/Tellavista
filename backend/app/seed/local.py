@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from sqlalchemy import select
 
+from academia.models import Course, Department, Faculty, Material, University
 from app.db.base import Base
 from app.db.session import SessionLocal, engine
-from app.models.academia import Course, Department, Faculty, Material, University
 from app.models.admin import ROLE_STUDENT, Role
 from app.models.identity import User
 from app.models.platform import PlatformSettings

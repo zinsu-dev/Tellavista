@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from sqlalchemy import func, select
 
-from app.models.academia import (
+from academia.models import (
     Course,
     Department,
     Faculty,

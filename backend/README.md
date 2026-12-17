@@ -47,3 +47,9 @@ identity/auth, onboarding, skills, verification, opportunities/matching, work an
 quality, money, talent, academia and ops. Phase 9/10 work is release and hardening
 (`docs/build/REMAINING_WORK.md` is the build tracker; UI readiness is in
 `docs/v2-ui/AUDIT.md`).
+
+### Feature-first layout pilot
+
+Start in `backend/academia/` for the student dashboard, courses, study materials, CBT, and campus services.
+The feature owns its routes, schemas, models, and services. Shared database setup and
+router registration stay in `backend/app/`. Public API paths and migration history are unchanged.

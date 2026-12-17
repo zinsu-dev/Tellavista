@@ -9,8 +9,8 @@ from __future__ import annotations
 from factories import make_opportunity, make_ops, make_skill, make_template, make_user, unique
 from sqlalchemy import select
 
+from academia.models import Course, Department, Faculty, University
 from app.core.security import create_access_token
-from app.models.academia import Course, Department, Faculty, University
 from app.models.skills import STATUS_PUBLISHED, LearningPath, Lesson, TaskTemplate
 from app.models.verification import PracticalSubmission, PracticalTask
 

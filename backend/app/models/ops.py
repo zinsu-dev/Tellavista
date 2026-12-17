@@ -6,7 +6,7 @@ be compared against V1 later without trusting the tool's console output.
 
 `CampusInfo` is the light Campus utility reachable from both paths: university
 information and map points, not a third product. A map point carries a category
-from the campus-map taxonomy (`app.services.academia.campus_maps.CATEGORIES`).
+from the campus-map taxonomy (`academia.services.campus_maps.CATEGORIES`).
 `CampusMap` is one university's map view (centre, zoom, optional bounds); a
 university can have points without one, and the map then fits its points.
 

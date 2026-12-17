@@ -15,9 +15,9 @@ from datetime import date
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from academia.models import Enrolment
 from app.core.errors import ApiError
 from app.core.time import utcnow
-from app.models.academia import Enrolment
 from app.models.identity import Consent, User, UserAvailability, UserLanguage, UserProfile
 from app.models.ledger import EarningLine
 from app.models.quality import QualityRecord

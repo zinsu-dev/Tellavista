@@ -183,7 +183,7 @@ def test_imported_material_reuses_the_course_taxonomy(db: Session) -> None:
     }
     importer.run_import(db, data=export, mode="apply")
 
-    from app.models.academia import Material
+    from academia.models import Material
 
     material = db.scalars(select(Material)).one()
     assert material.file_url.endswith("notes.pdf")

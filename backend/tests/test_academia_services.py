@@ -13,8 +13,7 @@ from factories import make_user, unique
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.core.errors import ApiError
-from app.models.academia import (
+from academia.models import (
     AcademicSession,
     Course,
     Department,
@@ -26,7 +25,8 @@ from app.models.academia import (
     Topic,
     University,
 )
-from app.services.academia import ask, cbt, courses, dashboard, materials
+from academia.services import ask, cbt, courses, dashboard, materials
+from app.core.errors import ApiError
 
 
 def _course(db: Session, *, code: str = "CSC213"):

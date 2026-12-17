@@ -20,9 +20,9 @@ from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models.academia import University
+from academia.models import University
+from academia.services.campus_maps import DEFAULT_CATEGORY, category_from_name, to_micro
 from app.models.ops import CampusInfo, CampusMap
-from app.services.academia.campus_maps import DEFAULT_CATEGORY, category_from_name, to_micro
 
 DATA_DIR = Path(__file__).resolve().parent / "data" / "campus_maps"
 ABUJA_FILE = DATA_DIR / "university-of-abuja.json"

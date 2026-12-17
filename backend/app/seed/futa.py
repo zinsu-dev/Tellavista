@@ -9,7 +9,7 @@ from __future__ import annotations
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models.academia import Course, Department, Faculty, University
+from academia.models import Course, Department, Faculty, University
 
 FUTA_NAME = "Federal University of Technology, Akure"
 FUTA_SOURCE = "futa_official"

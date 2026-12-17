@@ -11,7 +11,7 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from tools.seed_curriculum import ensure_department  # noqa: E402
 
-from app.models.academia import Department, Faculty, University  # noqa: E402
+from academia.models import Department, Faculty, University  # noqa: E402
 from app.seed import curriculum  # noqa: E402
 
 

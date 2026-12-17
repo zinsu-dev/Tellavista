@@ -13,10 +13,10 @@ from __future__ import annotations
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from academia.models import AskMessage, AskSession, Course
+from academia.services.materials import enrolled_course_ids, retrieve
 from app.core.errors import ApiError
-from app.models.academia import AskMessage, AskSession, Course
 from app.models.identity import User
-from app.services.academia.materials import enrolled_course_ids, retrieve
 from app.services.ai.provider import ExtractiveProvider, ProviderError, get_provider
 
 # Below this lexical relevance the honest answer is "I could not find it".

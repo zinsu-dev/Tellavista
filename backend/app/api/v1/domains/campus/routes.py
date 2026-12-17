@@ -9,6 +9,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
+from academia.services import campus_maps
 from app.api.deps import get_current_user
 from app.api.v1.domains.campus.schemas import (
     CampusCategoryListOut,
@@ -18,7 +19,6 @@ from app.api.v1.domains.campus.schemas import (
 from app.core.errors import ApiError
 from app.db.session import get_db
 from app.models.identity import User
-from app.services.academia import campus_maps
 
 router = APIRouter(prefix="/campus", tags=["campus"])
 

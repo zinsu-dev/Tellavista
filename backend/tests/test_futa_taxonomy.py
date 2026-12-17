@@ -4,7 +4,7 @@ from __future__ import annotations
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models.academia import Course, Department, Faculty, University
+from academia.models import Course, Department, Faculty, University
 from app.seed import futa
 from app.services.imports import v1 as importer
 

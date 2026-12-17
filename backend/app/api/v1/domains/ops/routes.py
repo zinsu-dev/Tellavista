@@ -16,6 +16,9 @@ from pydantic import BaseModel, Field, model_validator
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
+from academia.models import University
+from academia.services import campus as campus_service
+from academia.services import campus_maps
 from app.api.v1.domains.campus.schemas import CampusMapConfigListOut, CampusMapConfigOut
 from app.api.v1.domains.identity.schemas import MessageOut
 from app.api.v1.domains.ops.schemas import (
@@ -37,7 +40,6 @@ from app.core.authz import require_permission
 from app.core.errors import ApiError
 from app.core.pagination import paginate
 from app.db.session import get_db
-from app.models.academia import University
 from app.models.admin import AuditLog
 from app.models.identity import User
 from app.models.ops import (
@@ -51,8 +53,6 @@ from app.models.ops import (
 from app.models.verification import PracticalSubmission
 from app.models.work import PROJECT_ACTIVE, Project
 from app.services import audit
-from app.services.academia import campus as campus_service
-from app.services.academia import campus_maps
 from app.services.imports import v1 as importer
 from app.services.work import quality as quality_service
 

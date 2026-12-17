@@ -28,9 +28,9 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from academia.models import Course, Department, Faculty, Material, Question, University
 from app.core.errors import ApiError
 from app.core.time import utcnow
-from app.models.academia import Course, Department, Faculty, Material, Question, University
 from app.models.admin import ROLE_STUDENT, Role
 from app.models.identity import User, UserProfile
 from app.models.ops import (

@@ -7,8 +7,8 @@ from __future__ import annotations
 
 from fastapi import APIRouter
 
+from academia import routes as academia_routes
 from app.api.v1 import health
-from app.api.v1.domains.academia import routes as academia_routes
 from app.api.v1.domains.campus import routes as campus_routes
 from app.api.v1.domains.comms import routes as comms_routes
 from app.api.v1.domains.discover import routes as discover_routes

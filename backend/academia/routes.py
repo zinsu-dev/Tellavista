@@ -13,8 +13,7 @@ from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_current_user, require_flag
-from app.api.v1.domains.academia.schemas import (
+from academia.schemas import (
     AskAnswerOut,
     AskSessionListOut,
     AskSessionOut,
@@ -30,11 +29,12 @@ from app.api.v1.domains.academia.schemas import (
     MaterialSearchOut,
     TopicDetailOut,
 )
+from academia.services import ask as ask_service
+from academia.services import cbt, courses, dashboard, materials
+from app.api.deps import get_current_user, require_flag
 from app.core import flags
 from app.db.session import get_db
 from app.models.identity import User
-from app.services.academia import ask as ask_service
-from app.services.academia import cbt, courses, dashboard, materials
 
 router = APIRouter(
     prefix="/academia",

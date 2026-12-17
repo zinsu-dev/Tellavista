@@ -17,10 +17,10 @@ import re
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
-from app.models.academia import University
+from academia.models import University
+from academia.services.campus import MAP_KINDS
 from app.models.identity import User
 from app.models.ops import CampusInfo, CampusMap
-from app.services.academia.campus import MAP_KINDS
 from app.services.identity.onboarding import academic_context
 
 # Leaflet default tiles are OpenStreetMap's; their licence requires this credit.

@@ -12,8 +12,7 @@ from __future__ import annotations
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.core.errors import ApiError
-from app.models.academia import (
+from academia.models import (
     AcademicSession,
     Course,
     Department,
@@ -22,6 +21,7 @@ from app.models.academia import (
     Semester,
     University,
 )
+from app.core.errors import ApiError
 from app.models.identity import User
 from app.models.ops import UniversityWaitlist
 

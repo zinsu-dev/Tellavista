@@ -14,15 +14,15 @@ import random
 from sqlalchemy import Integer, func, select
 from sqlalchemy.orm import Session
 
-from app.core.errors import ApiError
-from app.models.academia import (
+from academia.models import (
     Course,
     Question,
     QuestionAttempt,
     Topic,
 )
+from academia.services.materials import enrolled_course_ids
+from app.core.errors import ApiError
 from app.models.identity import User
-from app.services.academia.materials import enrolled_course_ids
 
 STRENGTH_THRESHOLD = 75
 WEAKNESS_THRESHOLD = 50

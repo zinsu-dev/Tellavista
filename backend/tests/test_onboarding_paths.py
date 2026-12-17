@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from factories import make_profile, make_user
 
+from academia.models import University
 from app.core.security import create_access_token
-from app.models.academia import University
 
 
 def _headers(user) -> dict:

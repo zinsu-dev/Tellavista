@@ -15,11 +15,11 @@ from __future__ import annotations
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.models.academia import Material, Question, QuestionAttempt, Topic
+from academia.models import Material, Question, QuestionAttempt, Topic
+from academia.services.cbt import topic_stats
+from academia.services.materials import enrolled_course_ids
 from app.models.identity import User
 from app.models.skills import IN_PROGRESS, Lesson, LessonProgress
-from app.services.academia.cbt import topic_stats
-from app.services.academia.materials import enrolled_course_ids
 from app.services.identity.onboarding import my_enrolments
 
 

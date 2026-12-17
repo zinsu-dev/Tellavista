@@ -46,7 +46,7 @@ def ensure_department(
     department_name: str,
 ) -> int:
     """Find or create the hierarchy. Returns the department id."""
-    from app.models.academia import Department, Faculty, University
+    from academia.models import Department, Faculty, University
 
     university = db.scalar(select(University).where(University.name == university_name))
     if university is None:

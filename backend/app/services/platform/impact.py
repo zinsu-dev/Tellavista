@@ -22,7 +22,7 @@ from typing import Any
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.models.academia import Course, University
+from academia.models import Course, University
 from app.models.admin import ROLE_STUDENT, Role
 from app.models.identity import User
 from app.models.ledger import EARNING_PAID, EarningLine

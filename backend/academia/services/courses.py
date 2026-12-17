@@ -12,8 +12,7 @@ from __future__ import annotations
 from sqlalchemy import Integer, func, select
 from sqlalchemy.orm import Session
 
-from app.core.errors import ApiError
-from app.models.academia import (
+from academia.models import (
     AcademicSession,
     Course,
     Department,
@@ -25,8 +24,9 @@ from app.models.academia import (
     Topic,
     University,
 )
+from academia.services import cbt, materials
+from app.core.errors import ApiError
 from app.models.identity import User
-from app.services.academia import cbt, materials
 
 
 def _assert_enrolled(db: Session, user: User, course: Course) -> Enrolment:

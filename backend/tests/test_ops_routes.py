@@ -19,8 +19,8 @@ from factories import (
 )
 from sqlalchemy import select
 
+from academia.models import University
 from app.core.security import create_access_token
-from app.models.academia import University
 from app.models.admin import AuditLog
 from app.models.identity import User
 from app.models.matching import Opportunity
